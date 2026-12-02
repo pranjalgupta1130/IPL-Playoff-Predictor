@@ -200,8 +200,9 @@ export async function deleteSimulation(
       return;
     }
 
-    const { shareId } = req.params;
-    if (!shareId) {
+    const rawShareId = req.params.shareId;
+    const shareId = Array.isArray(rawShareId) ? rawShareId[0] : rawShareId;
+    if (typeof shareId !== "string" || !shareId.trim()) {
       res.status(400).json({ message: "Share ID is required" });
       return;
     }

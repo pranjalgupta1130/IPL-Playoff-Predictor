@@ -137,8 +137,8 @@ export async function getSimulationsByOwner(
   if (!ownerId) return [];
   const simulations = await Simulation.find({ owner: ownerId })
     .sort({ createdAt: -1 })
-    .lean();
-  return simulations as ISimulation[];
+    .lean<ISimulation[]>();
+  return simulations;
 }
 
 /**
